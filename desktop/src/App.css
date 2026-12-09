@@ -1,0 +1,2299 @@
+:root {
+  --font: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Cascadia Mono", Consolas, monospace;
+
+  --bg: #1b1c1e;
+  --bg-alt: #232428;
+  --bg-hover: #2a2b30;
+  --card: #232428;
+  --card-border: #323338;
+  --text: #e4e4e7;
+  --text-dim: #9a9ba0;
+  --accent: #4f8cff;
+  --accent-hover: #6ba0ff;
+  --danger: #e5534b;
+  --danger-hover: #f0645c;
+  --ok: #4caf6e;
+  --ok-bright: #54b776;
+  --input-bg: #1b1c1e;
+  --input-border: #3a3b40;
+  --shadow: rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="light"] {
+  --bg: #f2f2f4;
+  --bg-alt: #e7e7ea;
+  --bg-hover: #dddee2;
+  --card: #ffffff;
+  --card-border: #d4d5da;
+  --text: #232428;
+  --text-dim: #6a6b70;
+  --accent: #2f6bdb;
+  --accent-hover: #4f8cff;
+  --danger: #c92a25;
+  --danger-hover: #d63a35;
+  --ok: #2f8f4e;
+  --ok-bright: #379756;
+  --input-bg: #ffffff;
+  --input-border: #c4c5ca;
+  --shadow: rgba(0, 0, 0, 0.15);
+}
+
+html.overlay-mode,
+html.overlay-mode body,
+html.overlay-mode #root {
+  background: transparent;
+  overflow: hidden;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-user-select: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+/* ---------- Main layout ---------- */
+
+.app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--card-border);
+  flex: 0 0 auto;
+  -webkit-app-region: drag;
+}
+
+.app-header .logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.app-header .logo .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+
+.app-header .logo .dot.recording {
+  background: var(--danger);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.app-header nav {
+  display: flex;
+  gap: 4px;
+  margin-left: 8px;
+  -webkit-app-region: no-drag;
+}
+
+.app-header nav button {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.app-header nav button.active,
+.app-header nav button:hover {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+
+.header-status {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-dim);
+  -webkit-app-region: no-drag;
+}
+
+.header-status .chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.header-status .chip .val {
+  color: var(--text);
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.header-model-select {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  max-width: 160px;
+}
+
+.header-model-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* "Clear VRAM" — same pill look as the GPU chip, with a help circle. */
+.header-status .vram-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.header-status .vram-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+}
+
+.header-status .vram-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.header-status .vram-btn.ok {
+  border-color: var(--ok);
+}
+
+.header-status .vram-btn .help-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--text-dim);
+  color: var(--text-dim);
+  font-size: 10px;
+  line-height: 1;
+  cursor: help;
+}
+
+.header-status .vram-btn .help-dot:hover {
+  color: var(--text);
+  border-color: var(--text);
+}
+
+.chip.state-idle .led {
+  background: var(--ok);
+}
+.chip.state-listening .led {
+  background: var(--danger);
+  animation: pulse 0.9s ease-in-out infinite;
+}
+.chip.state-transcribing .led {
+  background: #f0b429;
+  animation: pulse 0.6s ease-in-out infinite;
+}
+.chip.state-error .led {
+  background: var(--danger);
+}
+.chip .led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-dim);
+}
+
+.app-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+/* ---------- Record button ---------- */
+
+.record-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 0;
+}
+
+.record-btn {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 24px var(--shadow);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.record-btn:hover {
+  background: var(--accent-hover);
+  transform: scale(1.04);
+}
+
+.record-btn.recording {
+  background: var(--danger);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.record-hint {
+  color: var(--text-dim);
+  font-size: 13px;
+  text-align: center;
+}
+
+.model-download {
+  max-width: 400px;
+  width: 100%;
+}
+
+.model-download-text {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.model-download-bar {
+  height: 6px;
+  background: var(--bg-alt);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.model-download-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s linear;
+  border-radius: 999px;
+}
+
+/* ---------- History ---------- */
+
+.history-stats {
+  display: flex;
+  gap: 8px;
+  flex: 1 1 0;
+  align-items: stretch;
+}
+
+.stat-card {
+  flex: 1 1 0;
+  min-width: 70px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 6px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.stat-card.model-card {
+  flex: 0 1 150px;
+  min-width: 110px;
+  padding: 2px;
+}
+
+.stat-card.model-card select {
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  text-align: center;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-card.model-card select:focus {
+  outline: none;
+}
+
+.stat-card .stat-val {
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stat-card .stat-label {
+  font-size: 10px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.history-toolbar {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.history-clear-wrap {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.history-clear-wrap .btn {
+  height: 100%;
+  white-space: nowrap;
+}
+
+.history-clear-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 4px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 10;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.stat-card .stat-val {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.stat-card .stat-label {
+  font-size: 11px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.entry {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+
+.entry.error {
+  border-color: var(--danger);
+}
+
+.entry-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.entry-top .time {
+  color: var(--text);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.entry-top-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.icon-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.icon-btn.danger {
+  color: var(--danger);
+}
+
+.icon-btn.danger:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+.icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.model-select {
+  background: var(--bg-alt);
+  border: 1px solid var(--card-border);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 11px;
+  max-width: 130px;
+  cursor: pointer;
+}
+
+.model-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.entry-retry-status {
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.retry-loading,
+.retry-transcribing {
+  font-weight: 500;
+}
+
+.retry-progress-bar {
+  height: 4px;
+  background: var(--bg-alt);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.retry-progress-fill {
+  height: 100%;
+  width: 30%;
+  background: var(--accent);
+  border-radius: 999px;
+  animation: retry-slide 1.2s ease-in-out infinite;
+}
+
+.retry-progress-fill.loading {
+  animation: retry-slide 1.2s ease-in-out infinite;
+}
+
+.retry-progress-fill:not(.loading) {
+  width: 100%;
+  animation: none;
+}
+
+@keyframes retry-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+
+.entry-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.entry-meta .badge {
+  background: var(--bg-alt);
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+.entry-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-bottom: 8px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.entry-source {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-bottom: 4px;
+  color: var(--text-dim);
+  font-size: 12px;
+  opacity: 0.75;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.btn {
+  background: var(--bg-alt);
+  border: 1px solid var(--card-border);
+  color: var(--text);
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.btn:hover {
+  background: var(--bg-hover);
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: transparent;
+}
+
+.btn.primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn.danger {
+  color: var(--danger);
+}
+
+.btn.danger:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* Live tab: the Stop action must be unmistakable. */
+.btn.stop {
+  background: #d32f2f;
+  color: #fff;
+  border-color: transparent;
+}
+
+.btn.stop:hover:not(:disabled) {
+  background: #b71c1c;
+}
+
+.btn.stop:disabled {
+  opacity: 0.4;
+}
+
+.btn.small {
+  padding: 3px 8px;
+  font-size: 11px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.hotkey-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.hotkey-capture-wrap {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex: 1;
+}
+
+.hotkey-capture {
+  flex: 1;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  color: var(--text);
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  transition: border-color 0.12s ease, background 0.12s ease;
+  font-family: var(--mono);
+}
+
+.hotkey-capture:hover {
+  border-color: var(--accent);
+}
+
+.hotkey-capture.capturing {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--input-bg));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent);
+  animation: hotkey-pulse 1s ease-in-out infinite;
+  color: var(--accent);
+}
+
+.hotkey-capture-hint {
+  opacity: 0.7;
+  animation: hotkey-blink 0.6s ease-in-out infinite;
+}
+
+.info-panel {
+  background: var(--bg-alt);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 12px;
+}
+
+.info-panel-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.info-panel-text {
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+@keyframes hotkey-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent); }
+  50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent); }
+}
+
+@keyframes hotkey-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+.btn-icon {
+  background: transparent;
+  border: 1px solid var(--card-border);
+  color: var(--text-dim);
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  padding: 0;
+  transition: all 0.12s ease;
+}
+
+.btn-icon:hover {
+  background: var(--bg-hover);
+}
+
+.btn-icon.danger {
+  color: var(--danger);
+}
+
+.btn-icon.danger:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+.empty {
+  text-align: center;
+  color: var(--text-dim);
+  padding: 60px 20px;
+  white-space: pre-line;
+}
+
+/* ---------- Settings ---------- */
+
+.settings {
+  width: 100%;
+}
+
+.settings-layout {
+  display: flex;
+  gap: 20px;
+}
+
+.settings-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 0 0 180px;
+}
+
+.settings-sidebar button {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  text-align: left;
+}
+
+.settings-sidebar button.active {
+  color: var(--accent);
+  background: var(--bg-alt);
+  font-weight: 600;
+}
+
+.settings-sidebar button:hover {
+  background: var(--bg-hover);
+}
+
+.settings-content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.settings-group-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-dim);
+  margin: 18px 0 12px;
+  border-top: 1px solid var(--card-border);
+  padding-top: 14px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.field .desc,
+.desc {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+
+.disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: var(--font);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+/* Native selects in Settings: Chromium pins its own arrow to the border and
+   ignores padding, so draw our own and move it away from the right edge. */
+.settings select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 34px;
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 11px 7px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'><path d='M1 1l4.5 4.5L10 1' fill='none' stroke='%239a9ba0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+
+html[data-theme="light"] .settings select {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'><path d='M1 1l4.5 4.5L10 1' fill='none' stroke='%236a6b70' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.check-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+.check-row .check-label {
+  font-size: 13px;
+}
+
+.radio-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.radio-row input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+.radio-row .radio-label {
+  font-size: 13px;
+}
+
+.storage-hint {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin: -2px 0 10px 26px;
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.field-row {
+  display: flex;
+  gap: 12px;
+}
+
+.field-row > * {
+  flex: 1;
+}
+
+.mic-test-bar {
+  height: 10px;
+  background: var(--bg-alt);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.mic-test-bar .fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.1s linear;
+}
+
+.mic-test-note {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 6px;
+}
+
+.component-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border, rgba(128, 128, 128, 0.15));
+}
+
+.component-name {
+  color: var(--text-dim);
+}
+
+.component-value {
+  color: var(--text);
+  text-align: right;
+}
+
+.component-progress {
+  height: 8px;
+  background: var(--bg-alt);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 8px 0 4px;
+}
+
+.component-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s linear;
+}
+
+.link-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.link-row a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.link-row a:hover {
+  text-decoration: underline;
+}
+
+/* About page: two clickable tiles — logo on top, name underneath. */
+.about-links {
+  display: flex;
+  justify-content: center;
+  gap: 34px;
+  margin-bottom: 14px;
+}
+
+.about-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.about-logo {
+  display: block;
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.about-link:hover .about-logo {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+.about-logo-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.about-logo-gh {
+  color: var(--text);
+  background: var(--bg-hover);
+  padding: 6px;
+}
+
+.about-link-label {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.about-link:hover .about-link-label {
+  color: var(--accent);
+}
+
+
+.about-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.about-card h2 {
+  margin-bottom: 4px;
+}
+
+.about-card .ver {
+  color: var(--text-dim);
+  margin-bottom: 16px;
+}
+
+.about-page {
+  max-width: 480px;
+  margin: 40px auto 0;
+}
+
+/* The same About card lives at the bottom of Settings — drop the standalone
+   page margins so it sits naturally inside settings-content. */
+.settings-about .about-page {
+  max-width: none;
+  margin: 0;
+}
+
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.label-row label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+/* ---------- Overlay ---------- */
+
+.overlay-root {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 4px;
+  background: transparent;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.overlay-card {
+  background: rgba(24, 25, 28, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 6px 12px;
+  color: #fff;
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.overlay-wave {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+.overlay-wave .bar {
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+  transition: height 0.08s linear;
+}
+
+.overlay-text {
+  font-size: 14px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: rgba(255, 255, 255, 0.95);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---------- Scrollbar ---------- */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--card-border);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- Transcribe view ---------- */
+
+.transcribe-view {
+  width: 100%;
+}
+
+.dropzone {
+  border: 2px dashed var(--card-border);
+  border-radius: 12px;
+  padding: 32px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  margin-bottom: 14px;
+}
+
+.dropzone:hover,
+.dropzone.drag-over {
+  border-color: var(--accent);
+  background: rgba(79, 140, 255, 0.06);
+}
+
+.dropzone-icon {
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+.dropzone-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.dropzone-hint {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+/* Sections */
+
+.transcribe-section {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.transcribe-section-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-dim);
+  padding: 8px 14px 0;
+}
+
+.transcribe-section-body {
+  padding: 10px 14px;
+}
+
+/* Saving section: checkbox + «Сохранить в...» button. */
+.transcribe-section.output-section {
+  /* The ? tooltip must be able to extend past the card edge. */
+  overflow: visible;
+}
+
+.output-section .transcribe-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.output-help-wrap {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+}
+
+.output-help {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  cursor: help;
+}
+
+.output-help:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.output-help-pop {
+  display: none;
+  position: absolute;
+  right: -4px;
+  bottom: calc(100% + 7px);
+  width: 300px;
+  padding: 10px 12px;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: pre-line;
+  z-index: 60;
+}
+
+.output-help-wrap:hover .output-help-pop {
+  display: block;
+}
+
+.output-name-field {
+  margin-bottom: 8px;
+}
+
+.output-name-field input {
+  padding: 5px 8px;
+  font-size: 12px;
+}
+
+.output-beside-row {
+  margin-bottom: 8px;
+}
+
+.output-pick-btn {
+  margin-bottom: 2px;
+}
+
+.transcribe-output-path .btn,
+.transcribe-output-path .icon-btn {
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+
+/* Icon-only folder opener: compact, but with the same hit area as other icons. */
+.output-open-btn {
+  padding: 3px 5px;
+  color: var(--text-dim);
+}
+
+/* Collapsible sections: the header is a button, the body is plain fields. */
+.transcribe-section-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-dim);
+  text-align: left;
+}
+
+.transcribe-section-toggle:hover {
+  color: var(--text);
+}
+
+.transcribe-section-toggle svg {
+  flex: 0 0 auto;
+  color: var(--text-dim);
+  transition: transform 0.15s ease;
+}
+
+.transcribe-section-toggle[aria-expanded="false"] svg {
+  transform: rotate(-90deg);
+}
+
+.transcribe-section-content {
+  padding: 2px 14px 12px;
+}
+
+/* Setting inside the left panel: bold label above a full-width dropdown. */
+.transcribe-field .dropselect-trigger {
+  width: 100%;
+}
+
+.transcribe-field:last-child,
+.transcribe-section-content .check-row:last-child {
+  margin-bottom: 0;
+}
+
+/* Merge sub-options sit under their parent checkbox. */
+.transcribe-subcheck {
+  margin-left: 26px;
+}
+
+/* «По голосам» → «Дополнительно»: compact speaker-name inputs. */
+.speaker-names-hint {
+  color: var(--text-dim);
+  font-size: 11px;
+  line-height: 1.45;
+  margin-bottom: 8px;
+}
+
+.speaker-name-field {
+  margin-bottom: 6px;
+}
+
+.speaker-name-field label {
+  font-size: 11px;
+}
+
+.speaker-name-field input {
+  padding: 5px 8px;
+  font-size: 12px;
+}
+
+.speaker-retry-row {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border, #333);
+}
+
+.transcribe-btn-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dropselect-trigger {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: var(--font);
+  min-width: 150px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dropselect-trigger:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.dropselect-caret {
+  color: var(--text-dim);
+  font-size: 10px;
+}
+
+.dropselect-menu {
+  position: fixed;
+  z-index: 100000;
+  background: var(--bg);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  padding: 4px;
+  overflow-y: auto;
+}
+
+.dropselect-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--text);
+  padding: 7px 10px;
+  font-size: 13px;
+  font-family: var(--font);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.dropselect-option:hover {
+  background: var(--bg-alt);
+}
+
+.dropselect-option.selected {
+  background: var(--accent);
+  color: #fff;
+}
+
+.transcribe-output-path {
+  margin-top: 8px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.transcribe-path {
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--mono);
+}
+
+.transcribe-no-path {
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+/* Queue */
+
+.transcribe-queue {
+  margin-bottom: 12px;
+}
+
+.transcribe-queue-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.transcribe-queue-header .transcribe-clear-queue {
+  margin-left: auto;
+}
+
+.transcribe-queued {
+  color: var(--text-dim);
+}
+
+.transcribe-done {
+  color: var(--ok);
+}
+
+.transcribe-error {
+  color: var(--danger);
+}
+
+.transcribe-file {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  /* Roomy padding keeps every element clear of the 5px inset «done» outline. */
+  padding: 12px 16px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  margin-bottom: 5px;
+  min-height: 36px;
+  position: relative;
+  overflow: hidden;
+}
+
+.transcribe-file.error {
+  border-color: var(--danger);
+}
+
+.transcribe-file.done {
+  border-color: var(--ok-bright);
+  /* Thin 1px outline drawn INSIDE the card (plus the 1px border) so it never
+     overlaps the name, the model selector or the file-info badges. */
+  box-shadow: inset 0 0 0 1px var(--ok-bright);
+}
+
+.transcribe-file-top {
+  display: flex;
+  align-items: center;
+  /* Name + pencil on the left, all other tools pinned to the top-right. */
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.transcribe-file-top .btn,
+.transcribe-file-top .icon-btn {
+  flex: 0 0 auto;
+}
+
+/* Left group: file name with the rename pencil right after it. It owns the
+   whole first row — no artificial 440px cap on long names. */
+.file-tools-left {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Right group: folder, model selector and cancel / retry / remove. The only
+   deliberate separation from the name block is this gap (~one button). */
+.file-tools-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  margin-left: 12px;
+}
+
+/* Original source name → the result name that will actually be written.
+   The pencil is part of this inline group, directly after the result name:
+   action belongs to the object it edits. Free row space stays AFTER the group,
+   so the button never drifts toward the remove cross in the middle. */
+.file-name-editor {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 1 auto;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Only while renaming does the inline group expand so the input is usable. */
+.file-name-editor.editing {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+.file-name-input {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 120px;
+  background: var(--input-bg);
+  border: 1px solid var(--accent);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 3px 6px;
+  font-size: 12px;
+  font-family: var(--font);
+  outline: none;
+}
+
+.file-rename,
+.file-open {
+  padding: 3px 5px;
+}
+
+/* A roomier hit area makes the diagonal arrow read as an arrow, not a box. */
+.icon-btn.file-open {
+  color: var(--text);
+  padding: 4px 6px;
+}
+
+.file-name-arrow {
+  flex: 0 0 auto;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.transcribe-file-name {
+  font-size: 12px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.transcribe-file-name.original {
+  color: var(--text-dim);
+}
+
+/* Both names keep their natural width; a too-long name is ellipsised inside
+   its own span. The pencil stays immediately to the right of the result. */
+.transcribe-file-name.result {
+  flex: 0 1 auto;
+}
+
+.transcribe-file-top .dropselect-trigger {
+  min-width: 0;
+  flex: 0 1 180px;
+  font-size: 11px;
+  padding: 2px 8px;
+}
+
+.transcribe-file-top .dropselect-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.transcribe-file-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.transcribe-file-actions .dropselect-trigger {
+  font-size: 11px;
+  padding: 2px 8px;
+}
+
+.transcribe-file-info {
+  position: relative;
+  display: flex;
+  align-items: center;
+  /* Leading badges (ASR time, model) stay fully visible; the rest may be cut. */
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  gap: 5px;
+}
+
+.transcribe-file-info .badge {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ASR time and the text model are never shortened. */
+.transcribe-file-info .badge:nth-child(1),
+.transcribe-file-info .badge:nth-child(2) {
+  flex: 0 0 auto;
+}
+
+/* Round marker shown only when some badges did not fit on the line. */
+.transcribe-file-info .badge.more {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 1px 7px 3px;
+  background: var(--card);
+  box-shadow: -10px 0 8px 4px var(--card);
+  color: var(--text);
+  font-size: 13px;
+  letter-spacing: 1px;
+  border-radius: 999px;
+}
+
+.model-toggle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.model-toggle-list .check-row {
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.model-toggle-list .check-row input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.model-toggle-list .check-label {
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.badge.loading {
+  color: var(--accent);
+}
+
+.badge.ok {
+  color: var(--ok);
+}
+
+.badge.error {
+  color: var(--danger);
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Indeterminate progress bar (model load / converting / translating). */
+.file-progress-ind {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 5px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--bg-alt);
+  overflow: hidden;
+}
+
+.file-progress-ind-fill {
+  height: 100%;
+  width: 40%;
+  background: var(--accent);
+  border-radius: 2px;
+  animation: ind-slide 1.2s ease-in-out infinite;
+}
+
+@keyframes ind-slide {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(320%); }
+}
+
+/* Start button + Progress row */
+
+.transcribe-start {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.transcribe-start-btn {
+  padding: 8px 20px !important;
+  font-size: 13px !important;
+}
+
+/* Transcribe page: fills the window, its list scrolls internally and the
+   progress footer is a real flex footer — always flush with the window bottom. */
+.app-body:has(.transcribe-view) {
+  display: flex;
+  flex-direction: column;
+  /* the progress footer must reach the true window bottom */
+  padding-bottom: 0;
+}
+
+/* Each tab is wrapped in a plain div (App.tsx). For the transcribe page that
+   wrapper must pass the window height down, otherwise the split grows with
+   its content and pushes the footer (and the Start button) below the fold. */
+.app-body > div:has(.transcribe-view) {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.transcribe-view {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Two independent columns: settings on the left, drop zone + queue on the
+   right. Each column scrolls on its own. */
+.transcribe-split {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+}
+
+.transcribe-pane {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+/* Settings labels are short; keep this column lean so the result list gets
+   as much width as possible. */
+.transcribe-pane-left {
+  flex: 0 0 42%;
+  padding-right: 10px;
+}
+
+.transcribe-pane-right {
+  flex: 1 1 auto;
+  padding-left: 10px;
+}
+
+.transcribe-drop-actions {
+  margin-bottom: 14px;
+}
+
+.transcribe-pane-right .empty {
+  padding: 24px 12px;
+}
+
+/* Splitter: a single vertical line. */
+.transcribe-divider {
+  flex: 0 0 17px;
+  position: relative;
+}
+
+.transcribe-divider::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 50%;
+  width: 1px;
+  background: var(--card-border);
+  transform: translateX(-50%);
+}
+
+.transcribe-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  background: var(--bg);
+  padding: 4px 0 4px;
+}
+
+/* Idle state: fully visible; contrast comes from a strong font color. */
+.transcribe-progress-row.idle .transcribe-progress-text {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* Explicit maximum-contrast idle text regardless of theme. */
+[data-theme="dark"] .transcribe-progress-row.idle .transcribe-progress-text {
+  color: #f2f2f2;
+}
+
+[data-theme="light"] .transcribe-progress-row.idle .transcribe-progress-text {
+  color: #111111;
+}
+
+.transcribe-progress-container {
+  flex: 1;
+  position: relative;
+  height: 34px;
+  background: var(--bg-alt);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.transcribe-progress-track {
+  position: absolute;
+  inset: 0;
+}
+
+.transcribe-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  opacity: 0.25;
+  transition: width 0.5s linear;
+  border-radius: 8px;
+}
+
+/* Indeterminate (loading/converting/translating) fill inside the bottom bar. */
+.transcribe-progress-fill.ind {
+  width: 40%;
+  animation: ind-slide 1.2s ease-in-out infinite;
+}
+
+/* Idle state: the bar is always visible but shows as a dim placeholder. */
+.transcribe-progress-row.idle .transcribe-progress-container {
+  opacity: 0.4;
+}
+
+.transcribe-progress-row.idle .transcribe-progress-text {
+  color: var(--text-dim);
+}
+
+.transcribe-progress-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  font-family: var(--mono);
+  z-index: 1;
+}
+
+.transcribe-progress-seg {
+  white-space: nowrap;
+}
+
+.transcribe-merged-name {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Tabs keep views mounted; hidden views are display:none (state preserved). */
+.view-hidden {
+  display: none !important;
+}
+
+/* ── Live tab ──────────────────────────────────────────────────────────── */
+.app-body:has(.live-view),
+.app-body > div:has(.live-view) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.live-view {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: 10px;
+}
+
+.live-split {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--card-bg);
+}
+
+.live-pane {
+  padding: 14px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.live-pane-left {
+  flex: 0 0 320px;
+  overflow-y: auto;
+}
+
+.live-divider {
+  width: 1px;
+  background: var(--card-border);
+  flex: 0 0 1px;
+}
+
+.live-pane-right {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.live-section-title {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+/* Live uses the same cards/fields as the file tab, only narrower. */
+.live-pane-left .transcribe-section {
+  margin-bottom: 8px;
+}
+
+.live-pane-left .transcribe-section-title {
+  padding: 7px 10px 0;
+}
+
+.live-pane-left .transcribe-section-body,
+.live-pane-left .transcribe-section-content {
+  padding: 8px 10px;
+}
+
+.live-pane-left .field {
+  margin-bottom: 10px;
+}
+
+.live-pane-left .check-row {
+  margin-bottom: 8px;
+}
+
+.live-pane-left .dropselect-trigger {
+  width: 100%;
+}
+
+.live-text-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--card-border);
+  font-weight: 600;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+
+.live-head-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.live-status {
+  color: var(--text-dim);
+  font-weight: 400;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.live-status.err {
+  color: #e55;
+}
+
+.live-status.starting {
+  color: var(--accent);
+}
+
+.live-status.starting::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: live-pulse 1s ease-in-out infinite;
+  vertical-align: 1px;
+}
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+.live-text-box {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+  font-size: 14px;
+  line-height: 1.55;
+  outline: none;
+}
+
+.live-placeholder {
+  color: var(--text-dim);
+}
+
+/* One compact action row, shared with the other tabs' icon buttons. */
+.live-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.live-notice {
+  color: #5c5;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.live-count {
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .live-pane-left {
+    flex-basis: 260px;
+  }
+}
+
+/* ---------- Confirmation dialog ---------- */
+
+.confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.confirm-box {
+  width: min(360px, calc(100vw - 32px));
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.confirm-message {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ---------- URL import ---------- */
+
+.url-import-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.url-link-icon {
+  flex: 0 0 auto;
+}
+
+.url-dialog-box {
+  width: min(560px, calc(100vw - 32px));
+}
+
+.url-dialog-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.url-dialog-hint {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+}
+
+.url-dialog-textarea {
+  width: 100%;
+  min-height: 160px;
+  box-sizing: border-box;
+  resize: vertical;
+  padding: 9px 10px;
+  border: 1px solid var(--input-border, var(--card-border));
+  border-radius: 8px;
+  background: var(--input-bg, var(--bg-alt));
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.url-dialog-textarea::placeholder {
+  color: var(--text-dim);
+  opacity: 0.55;
+}
+
+.url-dialog-error {
+  margin-top: 8px;
+  color: var(--danger, #ff6b6b);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.url-dialog-status-list {
+  margin-top: 8px;
+  max-height: 120px;
+  overflow-y: auto;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.url-dialog-status {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  color: var(--text-dim);
+}
+
+.url-dialog-status-mark {
+  flex: 0 0 12px;
+  font-weight: 600;
+}
+
+.url-dialog-status.done .url-dialog-status-mark {
+  color: var(--accent, #5ad19a);
+}
+
+.url-dialog-status.error .url-dialog-status-mark,
+.url-dialog-status.error .url-dialog-status-url {
+  color: var(--danger, #ff6b6b);
+}
+
+.url-dialog-status-url {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.url-source-badge {
+  opacity: 0.85;
+}
+

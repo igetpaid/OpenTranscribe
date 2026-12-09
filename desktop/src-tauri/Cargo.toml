@@ -1,0 +1,57 @@
+[package]
+name = "OpenTranscribe"
+version = "1.0.0"
+description = "Open Transcribe - voice to text"
+authors = ["Open Transcribe"]
+edition = "2021"
+default-run = "OpenTranscribe"
+
+[lib]
+name = "open_transcribe_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png", "custom-protocol"] }
+tauri-plugin-opener = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-dialog = "2"
+arboard = "3"
+ureq = { version = "2", features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+base64 = "0.22"
+cpal = "0.15"
+# WASAPI loopback: capture what is being played into the headphones.
+# Already present in the lockfile as a transitive Tauri dependency.
+windows = { version = "=0.61.3", features = [
+  "Win32_Media_Audio",
+  "Win32_Media_KernelStreaming",
+  "Win32_Media_Multimedia",
+  "Win32_System_Com",
+  "Win32_Foundation",
+] }
+dirs = "5"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+windows-sys = { version = "0.59", features = [
+  "Win32_Foundation",
+  "Win32_Security",
+"Win32_UI_Input_KeyboardAndMouse",
+"Win32_UI_Controls",
+"Win32_UI_WindowsAndMessaging",
+"Win32_UI_Shell",
+"Win32_UI_Shell_Common",
+"Win32_System_Com",
+"Win32_System_Threading",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Registry",
+  "Win32_System_Time",
+  "Win32_System_SystemInformation",
+  "Win32_System_Diagnostics_ToolHelp",
+  "Win32_System_Pipes",
+  "Win32_Storage_FileSystem",
+  "Win32_System_IO",
+] }
