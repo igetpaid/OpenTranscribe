@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "description": "Реестр скачиваемых модулей Open Transcribe. Каждая запись:id, группа, назначение, путь относительно engine/, URL, SHA-256 и запасные ссылки. Файлы НЕ хранятся в Git.",
+  "items": [
+    {
+      "id": "gigaam-v3",
+      "group": "GigaAM-v3 — подробный русский ASR",
+      "kind": "model",
+      "title": "GigaAM-v3 e2e-rnnt Q8_0",
+      "purpose": "ASR для вкладки «По голосам»: подробная расшифровка, полтора раза больше слов, чем Large V3 Turbo.",
+      "target": "modules/models",
+      "file": "gigaam-v3-e2e-rnnt-Q8_0.gguf",
+      "url": "https://huggingface.co/handy-computer/gigaam-v3-e2e-rnnt-gguf/resolve/main/gigaam-v3-e2e-rnnt-Q8_0.gguf?download=true",
+      "sha256": "78d63b47723b7f8d78c6113a6ef983b5a86e2a86f6c273e1f5cb6967b1c4467a",
+      "size": 273724832,
+      "license": "MIT",
+      "links": [
+        { "label": "Hugging Face: модель", "url": "https://huggingface.co/handy-computer/gigaam-v3-e2e-rnnt-gguf" },
+        { "label": "Hugging Face: исходная модель", "url": "https://huggingface.co/salute-speech-org/gigaam-v3" }
+      ]
+    },
+    {
+      "id": "sortformer-v21",
+      "group": "GigaAM-v3 — подробный русский ASR",
+      "kind": "model",
+      "title": "Sortformer 4spk v2.1 Q8_0",
+      "purpose": "Диаризация для GigaAM: определяет, кто что говорит. Старый Sortformer v2 несовместим с transcribe.cpp.",
+      "target": "modules/models",
+      "file": "diar_streaming_sortformer_4spk-v2.1-Q8_0.gguf",
+      "url": "https://huggingface.co/handy-computer/diar_streaming_sortformer_4spk-v2.1-gguf/resolve/main/diar_streaming_sortformer_4spk-v2.1-Q8_0.gguf?download=true",
+      "sha256": "a5dacdc650790266c7a362e54e6bf51952015487edaa606c4e11632bc32442a9",
+      "size": 139310336,
+      "license": "NVIDIA Open Model License",
+      "links": [
+        { "label": "Hugging Face: модель", "url": "https://huggingface.co/handy-computer/diar_streaming_sortformer_4spk-v2.1-gguf" },
+        { "label": "GitHub: transcribe.cpp", "url": "https://github.com/handy-computer/transcribe.cpp" }
+      ]
+    },
+    {
+      "id": "transcribe-runtime",
+      "group": "GigaAM-v3 — подробный русский ASR",
+      "kind": "runtime",
+      "title": "transcribe.cpp 0.4.2 — CPU + Vulkan",
+      "purpose": "Рантайм для GigaAM и Sortformer v2.1. Один раз скачивается отдельно (~18 МБ); CUDA-версия (~203 МБ) не нужна — на RTX 2060 SUPER всё равно выбирается Vulkan.",
+      "target": "modules/runtime",
+      "file": "transcribe-native-0.4.2-windows-x86_64-cpu-vulkan.tar.gz",
+      "url": "https://github.com/handy-computer/transcribe.cpp/releases/download/v0.4.2/transcribe-native-0.4.2-windows-x86_64-cpu-vulkan.tar.gz",
+      "sha256": "6094102cf57b404b050707ceb258b12ce647b92e801b5d46077214e5b030c8aa",
+      "size": 18052817,
+      "license": "MIT / third-party",
+      "extract": "transcribe-native-windows-x86_64-cpu-vulkan",
+      "expected": [
+        "transcribe.dll",
+        "ggml.dll",
+        "ggml-base.dll",
+        "ggml-cpu-x64.dll",
+        "ggml-vulkan.dll"
+      ],
+      "links": [
+        { "label": "GitHub: релиз v0.4.2", "url": "https://github.com/handy-computer/transcribe.cpp/releases/tag/v0.4.2" },
+        { "label": "Загрузка вручную", "url": "https://github.com/handy-computer/transcribe.cpp/releases/download/v0.4.2/transcribe-native-0.4.2-windows-x86_64-cpu-vulkan.tar.gz" }
+      ]
+    },
+    {
+      "id": "parakeet-v3",
+      "group": "NeMo — Parakeet / Nemotron",
+      "kind": "model",
+      "title": "Parakeet TDT 0.6B v3 Q8_0",
+      "purpose": "Предыдущая основная ASR-модель для «По голосам» через nemo-speech.exe.",
+      "target": "neo/live/parakeet-tdt-0.6b-v3.q8_0.gguf",
+      "file": "parakeet-tdt-0.6b-v3.q8_0.gguf",
+      "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/resolve/main/parakeet-tdt-0.6b-v3.q8_0.gguf?download=true",
+      "sha256": "e3880d0aaaaf2c308ea2c35016b2b895c423eb3fda924c1b463d1c19b7f4d32e",
+      "size": 713975456,
+      "license": "CC-BY-4.0",
+      "links": [
+        { "label": "Hugging Face: модель", "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3" }
+      ]
+    },
+    {
+      "id": "sortformer-v2",
+      "group": "NeMo — Parakeet / Nemotron",
+      "kind": "model",
+      "title": "Sortformer 4spk v2 Q8_0",
+      "purpose": "Диаризация для Parakeet/Whisper через nemo-speech.exe (17/17 реплик на тестовом аудио).",
+      "target": "neo/diarize/diar_streaming_sortformer_4spk-v2.q8_0.gguf",
+      "file": "diar_streaming_sortformer_4spk-v2.q8_0.gguf",
+      "url": "https://huggingface.co/nvidia/diar_streaming_sortformer_4spk-v2/resolve/main/diar_streaming_sortformer_4spk-v2.q8_0.gguf?download=true",
+      "sha256": "0679cfeb1ce356d0dea9470b31274f4bfc7eb927497d82005483770666da998a",
+      "size": 147075776,
+      "license": "CC-BY-4.0",
+      "links": [
+        { "label": "Hugging Face: модель", "url": "https://huggingface.co/nvidia/diar_streaming_sortformer_4spk-v2" }
+      ]
+    },
+    {
+      "id": "nemotron-asr",
+      "group": "NeMo — Parakeet / Nemotron",
+      "kind": "model",
+      "title": "Nemotron 3.5 ASR Streaming 0.6B Q8_0",
+      "purpose": "Модель для Live-режима NeMo; для расшифровки двух голосов не рекомендуется.",
+      "target": "neo/live/nemotron-3.5-asr-streaming-0.6b.q8_0.gguf",
+      "file": "nemotron-3.5-asr-streaming-0.6b.q8_0.gguf",
+      "url": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b/resolve/main/nemotron-3.5-asr-streaming-0.6b.q8_0.gguf?download=true",
+      "sha256": "3fc991d3badad7277c11030a7519832cddaf2057aafed6d4b25147e953a070b1",
+      "size": 742090464,
+      "license": "OpenMDW-1.1",
+      "links": [
+        { "label": "Hugging Face: модель", "url": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b" }
+      ]
+    },
+    {
+      "id": "nemotron-diar",
+      "group": "NeMo — Parakeet / Nemotron",
+      "kind": "model",
+      "title": "Nemotron 3 Diarization Q8_0",
+      "purpose": "Альтернативная диаризация через nemo-speech.exe; на тестовом аудио даёт 21 реплику вместо 17 — хуже Sortformer.",
+      "target": "neo/diarize/Nemotron-3-Diarization.q8_0.gguf",
+      "file": "Nemotron-3-Diarization.q8_0.gguf",
+      "url": "https://huggingface.co/nvidia/Nemotron-3-Diarization/resolve/main/Nemotron-3-Diarization.q8_0.gguf?download=true",
+      "sha256": "08456d9e22cd9a323c0364d98375f3746d6e68507ebb705cd46438c534c7a3a1",
+      "size": 107012128,
+      "license": "OpenMDW-1.1",
+      "links": [
+        { "label": "Hugging Face: модель", "url": "https://huggingface.co/nvidia/Nemotron-3-Diarization" }
+      ]
+    },
+    {
+      "id": "nemo-runtime-cpu",
+      "group": "NeMo — Parakeet / Nemotron",
+      "kind": "runtime",
+      "title": "nemo-speech.cpp 0.3.0 — CPU",
+      "purpose": "Рантайм NeMo для CPU (~8,7 МБ).",
+      "target": "neo/bin/cpu",
+      "file": "nemo-speech-0.3.0-windows-x86_64-cpu.zip",
+      "url": "https://github.com/NVIDIA/NeMo-Speech.cpp/releases/download/v0.3.0/nemo-speech-0.3.0-windows-x86_64-cpu.zip",
+      "sha256": "4ed9740e361e4653f56c3dce7d1e81883a1c8b831c1bd7d01567fff1130b5b05",
+      "size": 8700000,
+      "license": "Apache-2.0",
+      "extract": "",
+      "expected": ["bin/nemo-speech.exe"],
+      "links": [
+        { "label": "GitHub: релиз v0.3.0", "url": "https://github.com/NVIDIA/NeMo-Speech.cpp/releases/tag/v0.3.0" }
+      ]
+    },
+    {
+      "id": "nemo-runtime-cuda",
+      "group": "NeMo — Parakeet / Nemotron",
+      "kind": "runtime",
+      "title": "nemo-speech.cpp 0.3.0 — CUDA",
+      "purpose": "Рантайм NeMo для NVIDIA GPU (~500 МБ).",
+      "target": "neo/bin/cuda",
+      "file": "nemo-speech-0.3.0-windows-x86_64-cuda.zip",
+      "url": "https://github.com/NVIDIA/NeMo-Speech.cpp/releases/download/v0.3.0/nemo-speech-0.3.0-windows-x86_64-cuda.zip",
+      "sha256": "d0d32ae1bf6ee0534767a47b2aa0e9e2ff6fe39643465c0baae9301d04f6ed42",
+      "size": 508400000,
+      "license": "Apache-2.0",
+      "extract": "",
+      "expected": ["bin/nemo-speech.exe"],
+      "links": [
+        { "label": "GitHub: релиз v0.3.0", "url": "https://github.com/NVIDIA/NeMo-Speech.cpp/releases/tag/v0.3.0" }
+      ]
+    },
+    {
+      "id": "whisper-turbo",
+      "group": "Whisper — локальные модели",
+      "kind": "info",
+      "title": "Faster Whisper large-v3-turbo",
+      "purpose": "Диктовка и «Распознать из файла». Скачивается автоматически через стандартный кэш faster-whisper.",
+      "target": "",
+      "url": "",
+      "license": "MIT",
+      "links": [
+        { "label": "Hugging Face: модель", "url": "https://huggingface.co/deepdml/faster-whisper-large-v3-turbo-ct2" }
+      ]
+    },
+    {
+      "id": "whisper-v3",
+      "group": "Whisper — локальные модели",
+      "kind": "info",
+      "title": "Faster Whisper large-v3",
+      "purpose": "Точная локальная модель Whisper. Скачивается автоматически через стандартный кэш faster-whisper.",
+      "target": "",
+      "url": "",
+      "license": "MIT",
+      "links": [
+        { "label": "Hugging Face: модель", "url": "https://huggingface.co/Systran/faster-whisper-large-v3" }
+      ]
+    },
+    {
+      "id": "cuda-addon",
+      "group": "Дополнения",
+      "kind": "info",
+      "title": "CUDA-дополнение для Whisper (cuBLAS + NVRTC)",
+      "purpose": "Подкачивается при первом запуске на NVIDIA GPU. Раздел настроек «API/ CUDA» показывает статус.",
+      "target": "cuda",
+      "url": "",
+      "license": "NVIDIA",
+      "links": [
+        { "label": "PyPI: nvidia-cublas-cu12", "url": "https://pypi.org/project/nvidia-cublas-cu12/" },
+        { "label": "PyPI: nvidia-cuda-nvrtc-cu12", "url": "https://pypi.org/project/nvidia-cuda-nvrtc-cu12/" }
+      ]
+    }
+  ]
+}

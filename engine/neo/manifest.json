@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "runtime": "NeMo-Speech.cpp v0.3.0",
+  "models": {
+    "asr": {
+      "file": "nemotron-3.5-asr-streaming-0.6b.q8_0.gguf",
+      "url": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b/resolve/main/nemotron-3.5-asr-streaming-0.6b.q8_0.gguf?download=true",
+      "sha256": "3fc991d3badad7277c11030a7519832cddaf2057aafed6d4b25147e953a070b1",
+      "size": 742090464,
+      "license": "OpenMDW-1.1"
+    },
+    "diarize": {
+      "file": "Nemotron-3-Diarization.q8_0.gguf",
+      "url": "https://huggingface.co/nvidia/Nemotron-3-Diarization/resolve/main/Nemotron-3-Diarization.q8_0.gguf?download=true",
+      "sha256": "08456d9e22cd9a323c0364d98375f3746d6e68507ebb705cd46438c534c7a3a1",
+      "size": 107012128,
+      "license": "OpenMDW-1.1"
+    },
+    "asr_parakeet": {
+      "file": "parakeet-tdt-0.6b-v3.q8_0.gguf",
+      "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/resolve/main/parakeet-tdt-0.6b-v3.q8_0.gguf?download=true",
+      "sha256": "e3880d0aaaaf2c308ea2c35016b2b895c423eb3fda924c1b463d1c19b7f4d32e",
+      "size": 713975456,
+      "license": "CC-BY-4.0"
+    },
+    "diarize_sortformer": {
+      "file": "diar_streaming_sortformer_4spk-v2.q8_0.gguf",
+      "url": "https://huggingface.co/nvidia/diar_streaming_sortformer_4spk-v2/resolve/main/diar_streaming_sortformer_4spk-v2.q8_0.gguf?download=true",
+      "sha256": "0679cfeb1ce356d0dea9470b31274f4bfc7eb927497d82005483770666da998a",
+      "size": 147075776,
+      "license": "CC-BY-4.0"
+    }
+  },
+  "archives": {
+    "cuda": {
+      "file": "nemo-speech-0.3.0-windows-x86_64-cuda.zip",
+      "url": "https://github.com/NVIDIA/NeMo-Speech.cpp/releases/download/v0.3.0/nemo-speech-0.3.0-windows-x86_64-cuda.zip",
+      "sha256": "d0d32ae1bf6ee0534767a47b2aa0e9e2ff6fe39643465c0baae9301d04f6ed42",
+      "size": 508400000,
+      "target": "bin/cuda"
+    },
+    "cpu": {
+      "file": "nemo-speech-0.3.0-windows-x86_64-cpu.zip",
+      "url": "https://github.com/NVIDIA/NeMo-Speech.cpp/releases/download/v0.3.0/nemo-speech-0.3.0-windows-x86_64-cpu.zip",
+      "sha256": "4ed9740e361e4653f56c3dce7d1e81883a1c8b831c1bd7d01567fff1130b5b05",
+      "size": 8700000,
+      "target": "bin/cpu"
+    }
+  }
+}
