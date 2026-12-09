@@ -1,0 +1,61 @@
+# installer (portable)
+Boltun_clean/
+to_send/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# Build outputs
+dist/
+build/
+*.spec.bak
+*.log
+
+# Tauri / Node
+desktop/node_modules/
+desktop/src-tauri/target/
+desktop/dist/
+
+# Engine packaging (multi-GB PyInstaller bundles, never committed)
+engine/release/
+engine/_internal/
+engine/OpenTranscribe-engine.exe
+engine/boltun-engine.exe
+
+# CUDA addon (cuBLAS/NVRTC) - downloaded on demand (NVIDIA). NEVER commit: >100 MB.
+engine/cuda/
+
+# Dev artifacts
+desktop/Run Dev.bat
+BUILD_LOG.txt
+
+# Local personal notes
+Требования.txt
+
+# Internal agent notes (self-learning) - not part of the product
+.opencode/
+
+# Neo subprograms: models and runtime are Release assets, never Git objects
+engine/neo/bin/
+engine/neo/archives/
+engine/neo/live/*.gguf
+engine/neo/diarize/*.gguf
+
+# Downloadable modules (GigaAM, Sortformer v2.1, transcribe.cpp runtime):
+# user-local, verified by SHA-256 from engine/modules.json - never Git objects
+engine/modules/
+
+# Runtime data (local, machine-specific - never committed)
+temp/
+data/
+models/
+!docs/models/
+*.wav
+
+# Local build artifacts / old binaries (do not publish to GitHub)
+*.exe
+!engine/yt-dlp.exe
+*.lnk
