@@ -46,7 +46,10 @@
     "active": true,
     "targets": ["nsis"],
     "resources": {
-      "../../engine/dist/OpenTranscribe-engine/OpenTranscribe-engine.exe": "engine/"
+      "../../engine/dist/OpenTranscribe-engine/OpenTranscribe-engine.exe": "engine/OpenTranscribe-engine.exe",
+      "../../engine/dist/OpenTranscribe-engine/_internal.zip": "engine/_internal.zip",
+      "../../engine/modules.json": "engine/modules.json",
+      "../../engine/yt-dlp.exe": "engine/yt-dlp.exe"
     },
     "icon": [
       "icons/32x32.png",

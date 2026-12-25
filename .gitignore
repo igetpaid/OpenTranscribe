@@ -77,3 +77,7 @@ desktop/README.md
 
 # Internal docs (never publish)
 docs/
+
+# Clean-PC release test sandbox (never publish)
+clean.pc-test/
+engine/_internal.zip

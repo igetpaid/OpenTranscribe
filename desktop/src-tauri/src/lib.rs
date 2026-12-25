@@ -3,6 +3,7 @@ mod audio_loopback;
 mod autostart;
 mod commands;
 mod engine;
+mod engine_runtime;
 mod ffmpeg;
 mod groq;
 mod history;
@@ -116,6 +117,10 @@ pub fn run() {
             let settings = state.settings.lock().unwrap().clone();
             // Replaces any older Open Transcribe that is still running.
             single_instance::watch_quit_signal(handle.clone());
+            // Unpack the bundled PyInstaller runtime once on a fresh install.
+            if let Err(e) = crate::engine_runtime::ensure(handle) {
+                crate::state::dbg(&format!("startup: {e}"));
+            }
             // Lazy self-provisioning: file transcription needs ffmpeg.exe —
             // download it next to the engine on first run, so a fresh PC works
             // "из коробки" without installing anything.

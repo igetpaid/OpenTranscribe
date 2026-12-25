@@ -52,6 +52,16 @@ if errorlevel 1 (
     echo [ERROR] engine verification failed
     goto :fail
 )
+echo   Packing engine runtime (_internal) for installer...
+"%VENVPY%" -c "import os, zipfile; d=r'%DIST%'; src=os.path.join(d,'_internal'); dst=os.path.join(d,'_internal.zip'); z=zipfile.ZipFile(dst,'w',zipfile.ZIP_DEFLATED,compresslevel=6); [z.write(os.path.join(r,f), os.path.relpath(os.path.join(r,f), d)) for r,ds,fs in os.walk(src) for f in fs]; z.close()"
+if errorlevel 1 (
+    echo [ERROR] engine runtime packing failed
+    goto :fail
+)
+if not exist "%DIST%\_internal.zip" (
+    echo [ERROR] engine runtime archive missing
+    goto :fail
+)
 
 echo.
 echo [4/8] Verifying Neo assets (SHA-256)...

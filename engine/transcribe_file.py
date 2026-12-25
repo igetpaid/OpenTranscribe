@@ -31,12 +31,23 @@ from translate import translate_text
 
 VIDEO_EXTENSIONS = {".mp4", ".mkv", ".avi", ".mov", ".webm", ".flv", ".wmv", ".m4v", ".mpg", ".mpeg", ".ts", ".mts"}
 
-def ensure_cuda_dll_directory():
+CUDA_DLLS = ("cublas64_12.dll", "cublasLt64_12.dll", "nvrtc64_120_0.dll", "nvrtc-builtins64_129.dll")
+
+
+def cuda_dir():
     if getattr(sys, "frozen", False):
         base = os.path.dirname(os.path.dirname(os.path.abspath(sys.executable)))
-        cdir = os.path.join(base, "engine", "cuda")
-    else:
-        cdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cuda")
+        return os.path.join(base, "engine", "cuda")
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "cuda")
+
+
+def cuda_addon_ready():
+    cdir = cuda_dir()
+    return all(os.path.isfile(os.path.join(cdir, d)) for d in CUDA_DLLS)
+
+
+def ensure_cuda_dll_directory():
+    cdir = cuda_dir()
     if os.path.isdir(cdir):
         os.environ["PATH"] = cdir + os.pathsep + os.environ.get("PATH", "")
         try:
@@ -228,15 +239,26 @@ def main():
 
         device = args.device
         compute_type = args.compute_type
+        # Without the CUDA addon, ctranslate2 still sees the GPU driver and
+        # reports a CUDA device, then fails loading cublas64_12.dll. Only
+        # attempt CUDA when all required addon DLLs are actually present.
         if device == "auto":
-            try:
-                import ctranslate2
-                if ctranslate2.get_cuda_device_count() > 0:
-                    device = "cuda"
-                else:
+            if cuda_addon_ready():
+                try:
+                    import ctranslate2
+                    if ctranslate2.get_cuda_device_count() > 0:
+                        device = "cuda"
+                    else:
+                        device = "cpu"
+                except Exception:
                     device = "cpu"
-            except Exception:
+            else:
                 device = "cpu"
+        elif device == "cuda" and not cuda_addon_ready():
+            raise RuntimeError(
+                "CUDA components are not installed (engine\\cuda). Switch Device to Auto/CPU "
+                "or install the CUDA addon in Settings."
+            )
         if compute_type == "auto":
             compute_type = "float16" if device == "cuda" else "float32"
 

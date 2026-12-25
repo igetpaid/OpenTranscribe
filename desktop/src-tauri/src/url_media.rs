@@ -267,8 +267,21 @@ fn installed_ytdlp() -> Option<PathBuf> {
     None
 }
 
-/// First use downloads the pinned Windows binary next to the engine. An
-/// existing binary with a different hash is replaced, never trusted.
+/// Use an already installed yt-dlp from PATH so we never download a duplicate.
+fn system_ytdlp() -> Option<PathBuf> {
+    for name in ["yt-dlp", "yt-dlp.exe"] {
+        if let Ok(out) = std::process::Command::new(name).arg("--version").output() {
+            if out.status.success() {
+                crate::state::dbg(&format!("yt-dlp: найден в PATH: {name}"));
+                return Some(PathBuf::from(name));
+            }
+        }
+    }
+    None
+}
+
+/// Prefer an existing copy (bundled/pinned or already installed in PATH);
+/// only download the pinned Windows binary if neither is usable.
 fn ensure_ytdlp() -> Result<PathBuf, String> {
     if let Some(path) = installed_ytdlp() {
         match sha256_file(&path) {
@@ -280,6 +293,9 @@ fn ensure_ytdlp() -> Result<PathBuf, String> {
                 ));
             }
         }
+    }
+    if let Some(path) = system_ytdlp() {
+        return Ok(path);
     }
 
     let _guard = YTDLP_LOCK.lock().unwrap_or_else(|e| e.into_inner());
