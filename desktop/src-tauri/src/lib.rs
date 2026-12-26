@@ -4,6 +4,7 @@ mod autostart;
 mod commands;
 mod engine;
 mod engine_runtime;
+mod prompts;
 mod ffmpeg;
 mod groq;
 mod history;
@@ -213,6 +214,8 @@ pub fn run() {
             commands::test_groq_service,
             commands::open_link,
             commands::ensure_cuda,
+            commands::get_acceleration_prompt,
+            commands::set_prompt_flag,
             commands::modules_list,
             commands::modules_download,
             commands::modules_verify,

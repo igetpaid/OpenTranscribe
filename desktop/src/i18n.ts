@@ -238,6 +238,16 @@ const ru = {
   cudaDownloading: "Загрузка CUDA… {p}%",
   cudaDownload: "Скачать CUDA",
   cudaRestart: "Перезапустите приложение, чтобы активировать GPU.",
+  accelPromptTitle: "Ускорение на видеокарте",
+  accelPromptBody:
+    "Обнаружена видеокарта {gpu}. С CUDA распознавание работает значительно быстрее, чем на CPU. Для активации GPU нужно скачать компонент CUDA (cuBLAS/NVRTC, ~{size} МБ).",
+  accelPromptDownload: "Скачать",
+  accelPromptRetry: "Повторить",
+  accelPromptCancel: "Отмена",
+  accelPromptNever: "Никогда",
+  accelPromptHint: "«Никогда» сохраняется в настройках — эта плашка больше не появится.",
+  accelPromptError: "Не удалось скачать CUDA: {error}",
+  accelPromptDone: "CUDA установлена. Новые распознавания пойдут на GPU.",
   modelDownloading: "Загрузка модели…",
 
   holdKey: "Клавиша удержания",
@@ -726,6 +736,16 @@ const en: typeof ru = {
   cudaDownloading: "Downloading CUDA… {p}%",
   cudaDownload: "Download CUDA",
   cudaRestart: "Restart the app to activate GPU.",
+  accelPromptTitle: "GPU acceleration",
+  accelPromptBody:
+    "Detected graphics card: {gpu}. With CUDA, speech recognition runs much faster than on CPU. To enable GPU, download the CUDA component (cuBLAS/NVRTC, ~{size} MB).",
+  accelPromptDownload: "Download",
+  accelPromptRetry: "Retry",
+  accelPromptCancel: "Cancel",
+  accelPromptNever: "Never",
+  accelPromptHint: "\"Never\" is saved in settings — this prompt will not appear again.",
+  accelPromptError: "Failed to download CUDA: {error}",
+  accelPromptDone: "CUDA is installed. New transcriptions will run on GPU.",
   modelDownloading: "Downloading model…",
 
   holdKey: "Hold key",

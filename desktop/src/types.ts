@@ -106,6 +106,17 @@ export interface Settings {
   diarize_name_prefix: string;
   diarize_name_suffix: string;
   diarize_speaker_names: string[];
+  /** Persisted decisions for auxiliary prompts ("cuda_addon": "never", ...). */
+  prompt_flags: Record<string, string>;
+}
+
+export interface AccelerationPrompt {
+  show: boolean;
+  kind?: string;
+  gpu?: string;
+  vendor?: string;
+  vram_mb?: number;
+  size_mb?: number;
 }
 
 export interface HistoryEntry {

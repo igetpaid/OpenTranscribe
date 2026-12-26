@@ -306,6 +306,28 @@ pub struct Settings {
     /// original label. Extra names for speakers missing in a file are ignored.
     #[serde(default)]
     pub diarize_speaker_names: Vec<String>,
+    /// Persisted decisions for auxiliary UI prompts (e.g. "cuda_addon": "never").
+    /// Keyed by prompt id so any future one-time hints reuse the same storage.
+    #[serde(default)]
+    pub prompt_flags: std::collections::BTreeMap<String, String>,
+}
+
+impl Settings {
+    /// Value saved for an auxiliary prompt key, if the user ever decided.
+    pub fn prompt_flag(&self, key: &str) -> Option<&str> {
+        self.prompt_flags.get(key).map(|s| s.as_str())
+    }
+
+    /// Remember an auxiliary prompt decision across launches.
+    pub fn set_prompt_flag(&mut self, key: &str, decision: &str) {
+        self.prompt_flags.insert(key.to_string(), decision.to_string());
+    }
+
+    /// "never" suppresses this prompt permanently; "cancel" (or no flag) lets
+    /// the prompt appear again on the next launch.
+    pub fn prompt_suppressed(&self, key: &str) -> bool {
+        self.prompt_flag(key) == Some("never")
+    }
 }
 
 fn default_live_engine() -> String {
@@ -533,6 +555,7 @@ impl Default for Settings {
             diarize_name_prefix: String::new(),
             diarize_name_suffix: String::new(),
             diarize_speaker_names: Vec::new(),
+            prompt_flags: std::collections::BTreeMap::new(),
         }
     }
 }

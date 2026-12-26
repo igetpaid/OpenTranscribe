@@ -451,6 +451,27 @@ pub fn ensure_cuda(app: AppHandle) -> Result<Value, String> {
     crate::provision::ensure_cuda_sync(&app)
 }
 
+/// First-run hardware acceleration recommendation, taking persisted prompt
+/// flags into account. Reusable for future recommendation kinds.
+#[tauri::command]
+pub fn get_acceleration_prompt(state: State<'_, Arc<AppState>>) -> Value {
+    let gpu = state::detect_gpu();
+    let settings = state.settings.lock().unwrap();
+    crate::prompts::acceleration_prompt(&settings, &gpu)
+}
+
+/// Persist a decision for an auxiliary UI prompt (e.g. "cuda_addon": "never").
+/// Only "never" suppresses future prompts; closing/cancelling stores nothing.
+#[tauri::command]
+pub fn set_prompt_flag(app: AppHandle, key: String, decision: String) -> Result<(), String> {
+    let st = app.state::<Arc<AppState>>();
+    let mut settings = st.settings.lock().unwrap().clone();
+    settings.set_prompt_flag(&key, &decision);
+    crate::settings::save_settings(&settings)?;
+    *st.settings.lock().unwrap() = settings;
+    Ok(())
+}
+
 /// Catalog of downloadable modules with their current installation status.
 #[tauri::command]
 pub fn modules_list() -> Vec<Value> {

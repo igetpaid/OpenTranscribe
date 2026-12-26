@@ -1,8 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { listen } from "@tauri-apps/api/event";
 import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
-import type { AppState as AppStateT, HistoryEntry, Settings, TranscriptionResult } from "./types";
+import type {
+  AccelerationPrompt as AccelerationPromptT,
+  AppState as AppStateT,
+  HistoryEntry,
+  Settings,
+  TranscriptionResult,
+} from "./types";
 import {
+  getAccelerationPrompt,
   getLiveState,
   getState,
   neoDiarizeFiles,
@@ -21,6 +28,7 @@ import { TranscribeView } from "./components/TranscribeView";
 import { DiarizeView } from "./components/DiarizeView";
 import { LiveView } from "./components/LiveView";
 import { Overlay } from "./components/Overlay";
+import { AccelerationPrompt } from "./components/AccelerationPrompt";
 import { runStore } from "./transcribeStore";
 import { diarizeStore, isWhisperAsr } from "./diarizeStore";
 import { claimNames, wantedName } from "./outputNames";
@@ -162,6 +170,7 @@ const initialUi: UiState = {
     diarize_name_prefix: "",
     diarize_name_suffix: "",
     diarize_speaker_names: [],
+    prompt_flags: {},
   },
   history: [],
   gpu: "",
@@ -246,6 +255,7 @@ function OverlayHost() {
 
 function MainApp() {
   const [ui, setUi] = useState<UiState>(initialUi);
+  const [accelPrompt, setAccelPrompt] = useState<AccelerationPromptT | null>(null);
   const [view, setView] = useState<View>("history");
   const [lang, setLang] = useState<Lang>(detectLang());
   const t = makeT(lang);
@@ -296,6 +306,12 @@ function MainApp() {
         recording: st.status.recording,
       }));
     });
+
+    getAccelerationPrompt()
+      .then((p) => {
+        if (p.show) setAccelPrompt(p);
+      })
+      .catch(() => {});
 
     on("provision-progress", (p) => {
       const r = p as { phase: string; label: string; percent: number };
@@ -634,6 +650,24 @@ function MainApp() {
           <LiveView ui={ui} t={t} />
         </div>
       </div>
+      {accelPrompt?.show && (
+        <AccelerationPrompt
+          prompt={accelPrompt}
+          t={t}
+          onClose={() => setAccelPrompt(null)}
+          onDownloaded={() => {
+            getState()
+              .then((st) =>
+                setUi((u) => ({
+                  ...u,
+                  cudaReady: st.status.cuda_ready,
+                  device: st.status.device,
+                })),
+              )
+              .catch(() => {});
+          }}
+        />
+      )}
     </div>
   );
 }

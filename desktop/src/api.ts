@@ -1,5 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
-import type { AppState, HistoryEntry, Settings } from "./types";
+import type { AccelerationPrompt, AppState, HistoryEntry, Settings } from "./types";
 
 export const getState = () => invoke<AppState>("get_state");
 export interface SystemInfo {
@@ -183,6 +183,10 @@ export const exportConfig = () => invoke<void>("export_config");
 export const importConfig = () => invoke<void>("import_config");
 export const ensureCuda = () =>
   invoke<{ ok: boolean; already: boolean; dlls: number }>("ensure_cuda");
+export const getAccelerationPrompt = () =>
+  invoke<AccelerationPrompt>("get_acceleration_prompt");
+export const setPromptFlag = (key: string, decision: string) =>
+  invoke<void>("set_prompt_flag", { key, decision });
 export const openLink = (url: string) => invoke<void>("open_link", { url });
 export const quitApp = () => invoke<void>("quit");
 export const readTextFile = (name: string) => invoke<string>("read_text_file", { name });

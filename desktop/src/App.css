@@ -2190,6 +2190,14 @@ select:focus {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
+.prompt-box {
+  width: min(460px, calc(100vw - 32px));
+}
+
+.error-text {
+  color: var(--danger, #e06060);
+}
+
 .confirm-message {
   font-size: 14px;
   line-height: 1.5;
