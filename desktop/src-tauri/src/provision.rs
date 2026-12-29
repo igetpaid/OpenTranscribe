@@ -240,13 +240,16 @@ fn download_from_source(
                 let done = Arc::clone(&done);
                 let last_emit = Arc::clone(last_emit);
                 scope.spawn(move || -> Result<(), String> {
+                    let http = agent(Duration::from_secs(90));
+                    let mut out = OpenOptions::new().write(true).open(dest)
+                        .map_err(|e| format!("открыть {}: {e}", dest.display()))?;
                     let mut buf = vec![0u8; 128 * 1024];
                     loop {
                         let (from, to) = match queue.lock().unwrap().pop_front() {
                             Some(c) => c,
                             None => return Ok(()),
                         };
-                        let resp = agent(Duration::from_secs(90))
+                        let resp = http
                             .get(&src.url)
                             .set("Range", &format!("bytes={from}-{to}"))
                             .call()
@@ -259,8 +262,6 @@ fn download_from_source(
                             ));
                         }
                         let mut reader = resp.into_reader();
-                        let mut out = OpenOptions::new().write(true).open(dest)
-                            .map_err(|e| format!("открыть {}: {e}", dest.display()))?;
                         out.seek(SeekFrom::Start(from)).map_err(|e| e.to_string())?;
                         loop {
                             let n = reader.read(&mut buf)
