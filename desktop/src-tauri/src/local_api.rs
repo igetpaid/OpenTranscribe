@@ -41,6 +41,16 @@ use windows_sys::Win32::System::SystemInformation::GetLocalTime;
 /// сеанса (например, от другого пользователя или через RDP) его не увидят.
 pub const PIPE_NAME: &str = r"\\.\pipe\LOCAL\OpenTranscribe-api";
 
+/// Isolated pipe name for opt-in clean-PC tests so the test copy never
+/// hijacks the local API of a real running instance.
+pub fn pipe_name() -> String {
+    if crate::settings::clean_test_mode() {
+        r"\\.\pipe\LOCAL\OpenTranscribe-clean-test-api".to_string()
+    } else {
+        PIPE_NAME.to_string()
+    }
+}
+
 const PIPE_ACCESS_DUPLEX: u32 = 0x0000_0003;
 const PIPE_TYPE_BYTE: u32 = 0x0000_0000;
 const PIPE_READMODE_BYTE: u32 = 0x0000_0000;
@@ -102,12 +112,13 @@ pub fn start(app: AppHandle) {
         let app = app.clone();
         std::thread::spawn(move || serve_loop(app));
     }
-    state::dbg(&format!("local API: listening on {PIPE_NAME}"));
+    state::dbg(&format!("local API: listening on {}", pipe_name()));
 }
 
 fn serve_loop(app: AppHandle) {
+    let pipe = pipe_name();
     loop {
-        let name = wide(PIPE_NAME);
+        let name = wide(&pipe);
         let handle = unsafe {
             CreateNamedPipeW(
                 name.as_ptr(),
@@ -187,7 +198,8 @@ pub fn call(line: &str) -> Result<String, String> {
         CreateFileW, FILE_SHARE_READ, FILE_SHARE_WRITE, OPEN_EXISTING, ReadFile, WriteFile,
     };
 
-    let name = wide(PIPE_NAME);
+    let pipe = pipe_name();
+    let name = wide(&pipe);
     let handle = unsafe {
         CreateFileW(
             name.as_ptr(),
@@ -202,7 +214,7 @@ pub fn call(line: &str) -> Result<String, String> {
     if handle.is_null() || handle == INVALID_HANDLE_VALUE {
         let err = unsafe { GetLastError() };
         return Err(format!(
-            "не удалось открыть {PIPE_NAME} (win32 error {err}). Запустите OpenTranscribe.exe"
+            "не удалось открыть {pipe} (win32 error {err}). Запустите OpenTranscribe.exe"
         ));
     }
     struct OwnedHandle(HANDLE);

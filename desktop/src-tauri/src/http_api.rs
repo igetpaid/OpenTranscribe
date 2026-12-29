@@ -994,7 +994,7 @@ fn handle_client(mut stream: TcpStream, app: AppHandle, _stop: Arc<AtomicBool>) 
                 "ok": true,
                 "service": "OpenTranscribe",
                 "transports": ["pipe", "http", "mcp"],
-                "pipe": local_api::PIPE_NAME,
+                "pipe": local_api::pipe_name(),
                 "endpoints": {
                     "mcp": "POST /mcp",
                     "simple": "POST /api",

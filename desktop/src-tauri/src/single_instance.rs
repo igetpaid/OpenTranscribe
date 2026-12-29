@@ -27,6 +27,12 @@ fn log(msg: &str) {
 
 /// Call once at startup, before the app is built.
 pub fn acquire() {
+    // Opt-in clean-PC test isolation: never touch the global mutex so the
+    // installed test copy can coexist with the developer's running instance.
+    if crate::settings::clean_test_mode() {
+        log("single_instance: clean test mode, global mutex skipped");
+        return;
+    }
     #[cfg(windows)]
     {
         use windows_sys::Win32::System::Threading::CreateMutexW;

@@ -794,6 +794,13 @@ pub fn migrate_from_legacy() {
     }
 }
 
+/// Opt-in isolation for automated clean-PC tests: when set, the launched copy
+/// uses its own pipe, skips the global single-instance mutex and never writes
+/// the shared Startup shortcut. Normal user launches are unaffected.
+pub fn clean_test_mode() -> bool {
+    std::env::var_os("OPEN_TRANSCRIBE_CLEAN_TEST").is_some()
+}
+
 pub fn settings_path() -> PathBuf {
     app_data_dir().join("settings.json")
 }

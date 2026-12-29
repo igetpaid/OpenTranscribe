@@ -71,6 +71,10 @@ pub fn shortcut_exists() -> bool {
 /// `tray = true` adds the `--tray` argument so the app starts hidden in the
 /// tray; `tray = false` leaves it without arguments (window shows up).
 pub fn apply_autostart(enabled: bool, tray: bool) -> Result<(), String> {
+    // Opt-in clean-PC test isolation: never modify the shared Startup shortcut.
+    if crate::settings::clean_test_mode() {
+        return Ok(());
+    }
     if !enabled {
         if !shortcut_exists() {
             return Ok(());
@@ -101,6 +105,9 @@ $sc.Save()
 
 /// Delete the autostart shortcut from the Startup folder.
 pub fn remove_shortcut() -> Result<(), String> {
+    if crate::settings::clean_test_mode() {
+        return Ok(());
+    }
     let script = r#"
 $startup = [Environment]::GetFolderPath('Startup')
 $lnk = Join-Path $startup 'Open Transcribe.lnk'
@@ -116,6 +123,9 @@ if (Test-Path -LiteralPath $lnk) { Remove-Item -LiteralPath $lnk -Force }
 /// Done directly via the Win32 registry API (no PowerShell spawn) and is a
 /// no-op once they are already gone.
 pub fn cleanup_legacy_registry() -> Result<(), String> {
+    if crate::settings::clean_test_mode() {
+        return Ok(());
+    }
     #[cfg(windows)]
     {
         use windows_sys::Win32::Foundation::ERROR_SUCCESS;
