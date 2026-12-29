@@ -625,6 +625,22 @@ body {
   color: #fff;
 }
 
+.btn.danger-solid {
+  background: var(--danger, #d32f2f);
+  color: #fff;
+  border-color: transparent;
+}
+
+.btn.danger-solid:hover:not(:disabled) {
+  background: #b71c1c;
+}
+
+.btn.prompt-download {
+  font-size: 14px;
+  padding: 8px 22px;
+  font-weight: 600;
+}
+
 /* Live tab: the Stop action must be unmistakable. */
 .btn.stop {
   background: #d32f2f;
@@ -2207,7 +2223,9 @@ select:focus {
 .confirm-actions {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
   gap: 8px;
+  margin-top: 10px;
 }
 
 /* ---------- URL import ---------- */

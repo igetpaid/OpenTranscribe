@@ -322,16 +322,23 @@ function MainApp() {
     });
     on("provision-done", (p) => {
       const r = p as { ok: boolean; error?: string };
-      setUi((u) => ({
-        ...u,
-        cudaReady: r.ok,
-        provision: {
-          active: false,
-          label: "",
-          percent: r.ok ? 100 : u.provision.percent,
-          error: r.ok ? null : (r.error ?? "provision failed"),
-        },
-      }));
+      // `provision-done` is also emitted by the engine runtime unpack; only
+      // engine_status knows whether CUDA DLLs are actually installed.
+      getState()
+        .then((st) =>
+          setUi((u) => ({
+            ...u,
+            cudaReady: st.status.cuda_ready,
+            device: st.status.device,
+            provision: {
+              active: false,
+              label: "",
+              percent: r.ok ? 100 : u.provision.percent,
+              error: r.ok ? null : (r.error ?? "provision failed"),
+            },
+          })),
+        )
+        .catch(() => {});
     });
 
     on("open-view", (p) => {

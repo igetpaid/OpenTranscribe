@@ -445,10 +445,13 @@ pub fn open_link(app: AppHandle, url: String) {
 }
 
 /// Download the CUDA addon (cuBLAS/NVRTC from PyPI) if an NVIDIA GPU is
-/// present and the addon is missing. Emits provision-progress events.
+/// present and the addon is missing. Runs on a blocking worker so the UI and
+/// IPC stay responsive; emits provision-progress events.
 #[tauri::command]
-pub fn ensure_cuda(app: AppHandle) -> Result<Value, String> {
-    crate::provision::ensure_cuda_sync(&app)
+pub async fn ensure_cuda(app: AppHandle) -> Result<Value, String> {
+    tauri::async_runtime::spawn_blocking(move || crate::provision::ensure_cuda_sync(&app))
+        .await
+        .map_err(|e| e.to_string())?
 }
 
 /// First-run hardware acceleration recommendation, taking persisted prompt
@@ -478,10 +481,13 @@ pub fn modules_list() -> Vec<Value> {
     crate::modules::modules_list()
 }
 
-/// Download and install one module. Emits `modules-progress` events.
+/// Download and install one module. Runs on a blocking worker so the UI stays
+/// responsive; emits `modules-progress` events.
 #[tauri::command]
-pub fn modules_download(app: AppHandle, id: String) -> Result<Value, String> {
-    crate::modules::download_sync(&app, &id)
+pub async fn modules_download(app: AppHandle, id: String) -> Result<Value, String> {
+    tauri::async_runtime::spawn_blocking(move || crate::modules::download_sync(&app, &id))
+        .await
+        .map_err(|e| e.to_string())?
 }
 
 /// Verify the installed file (SHA-256 when available).

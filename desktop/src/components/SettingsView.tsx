@@ -86,6 +86,7 @@ export function SettingsView({ ui, setUi, t }: Props) {
   const [groqChecking, setGroqChecking] = useState(false);
   const [showGroqKey, setShowGroqKey] = useState(false);
   const [clearHistoryConfirm, setClearHistoryConfirm] = useState(false);
+  const [promptsResetDone, setPromptsResetDone] = useState(false);
   const [modules, setModules] = useState<ModuleStatus[]>([]);
   const [busyModule, setBusyModule] = useState<string | null>(null);
   const [moduleProgress, setModuleProgress] = useState<{
@@ -431,6 +432,25 @@ export function SettingsView({ ui, setUi, t }: Props) {
               </div>
               <div className={"desc" + (!draft.auto_start ? " disabled" : "")} style={{ marginTop: 2 }}>
                 {t("autoStartTrayDesc")}
+              </div>
+              <div className="field" style={{ marginTop: 16 }}>
+                <button
+                  className="btn"
+                  onClick={() => {
+                    if (saveTimer.current) clearTimeout(saveTimer.current);
+                    const cleared: Settings = { ...draftRef.current, prompt_flags: {} };
+                    setDraft(cleared);
+                    setUi((u) => ({ ...u, settings: cleared }));
+                    setSettings(cleared)
+                      .then(() => setPromptsResetDone(true))
+                      .catch(() => {});
+                  }}
+                >
+                  {t("resetPrompts")}
+                </button>
+                <div className="desc">
+                  {promptsResetDone ? t("resetPromptsDone") : t("resetPromptsDesc")}
+                </div>
               </div>
             </>
           )}

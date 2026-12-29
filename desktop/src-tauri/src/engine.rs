@@ -44,6 +44,9 @@ impl EngineClient {
         script: Option<&str>,
         model_storage_dir: Option<&str>,
     ) -> Result<EngineClient, String> {
+        // On a fresh install `_internal` is unpacked in the background; wait
+        // here (on the engine-spawn worker) before launching the engine exe.
+        crate::engine_runtime::wait_ready(Duration::from_secs(180))?;
         let exe_dir = std::env::current_exe()
             .ok()
             .and_then(|p| p.parent().map(|d| d.to_path_buf()));

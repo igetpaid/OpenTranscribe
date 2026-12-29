@@ -180,7 +180,7 @@ fn find(id: &str) -> Result<ModuleItem, String> {
         .ok_or_else(|| format!("Неизвестный модуль: {id}"))
 }
 
-fn sha256_file(path: &Path) -> Result<String, String> {
+pub(crate) fn sha256_file(path: &Path) -> Result<String, String> {
     let mut file = std::fs::File::open(path)
         .map_err(|e| format!("не удалось открыть {}: {e}", path.display()))?;
     let mut hasher = Sha256::new();
